@@ -1,6 +1,6 @@
 const Toolbar = () => {
   return (
-    <div className="bg-white border-b border-gray-200 px-4 sm:px-6 py-3 flex items-center gap-0 flex-wrap overflow-x-auto">
+    <div className="bg-white border-b border-gray-200 px-3 sm:px-4 md:px-6 py-2 sm:py-3 flex items-center gap-0 flex-wrap overflow-x-auto scrollbar-hide">
       {/* Load Data Button */}
       <div className="relative flex items-center gap-2 px-2 sm:px-3 py-1.5 bg-gray-100 rounded-lg text-xs sm:text-sm whitespace-nowrap border-r border-gray-300 pr-3 sm:pr-4">
         <svg className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
