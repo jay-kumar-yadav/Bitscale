@@ -1,16 +1,52 @@
 import { getCompanyLogo } from '../utils/companyLogos';
+import QuickActions from './QuickActions';
 
-const DataGrid = ({ data }) => {
+const DataGrid = ({ data, selectedRows = new Set(), onSelectAll, onSelectRow, onToast }) => {
+  const allSelected = data.length > 0 && data.every((row) => selectedRows.has(row.id));
+  const someSelected = data.some((row) => selectedRows.has(row.id));
+
+  const handleQuickAction = (action, rowId) => {
+    const row = data.find((r) => r.id === rowId);
+    switch (action) {
+      case 'edit':
+        onToast?.(`Editing ${row?.importedData.name}`, 'info');
+        break;
+      case 'duplicate':
+        onToast?.(`Duplicated ${row?.importedData.name}`, 'success');
+        break;
+      case 'export':
+        onToast?.(`Exported ${row?.importedData.name}`, 'success');
+        break;
+      case 'delete':
+        onToast?.(`Deleted ${row?.importedData.name}`, 'success');
+        break;
+      default:
+        break;
+    }
+  };
+
   return (
     <div className="bg-white overflow-x-auto scrollbar-hide">
       <table className="w-full min-w-[600px] sm:min-w-[800px] md:min-w-[1000px] lg:min-w-[1200px]">
         <thead className="bg-gray-50 border-t-2 border-blue-500 sticky top-0 z-10">
           <tr>
             <th className="px-1.5 sm:px-2 md:px-4 py-2 sm:py-3 text-left w-10 sm:w-12 border-r border-b border-gray-200">
-              <div className="flex gap-1 sm:gap-2">
-                <input type="checkbox" className="rounded border-gray-300 w-3 h-3 sm:w-4 sm:h-4" aria-label="Select all" />
-                <span className="text-gray-400 text-[10px] sm:text-xs md:text-sm">▶</span>
+              <div className="flex gap-1 sm:gap-2 items-center">
+                <input
+                  type="checkbox"
+                  checked={allSelected}
+                  ref={(input) => {
+                    if (input) input.indeterminate = someSelected && !allSelected;
+                  }}
+                  onChange={(e) => onSelectAll?.(e.target.checked)}
+                  className="rounded border-gray-300 w-3 h-3 sm:w-4 sm:h-4 cursor-pointer"
+                  aria-label="Select all"
+                />
+                <span className="text-gray-400 text-xs sm:text-xs md:text-sm">▶</span>
               </div>
+            </th>
+            <th className="px-1.5 sm:px-2 md:px-4 py-2 sm:py-3 text-left text-[10px] sm:text-xs md:text-sm font-medium text-gray-700 border-r border-b border-gray-200">
+              <span className="text-gray-400 text-xs">#</span>
             </th>
             <th className="px-1.5 sm:px-2 md:px-4 py-2 sm:py-3 text-left text-[10px] sm:text-xs md:text-sm font-medium text-gray-700 min-w-[120px] sm:min-w-[150px] md:min-w-[200px] border-r border-b border-gray-200">
               <div className="flex items-center gap-1 sm:gap-2">
@@ -62,7 +98,7 @@ const DataGrid = ({ data }) => {
                 <span className="sm:hidden">LI</span>
               </div>
             </th>
-            <th className="px-1.5 sm:px-2 md:px-4 py-2 sm:py-3 text-left text-[10px] sm:text-xs md:text-sm font-medium text-gray-700 min-w-[100px] sm:min-w-[120px] md:min-w-[180px] border-b border-gray-200">
+            <th className="px-1.5 sm:px-2 md:px-4 py-2 sm:py-3 text-left text-[10px] sm:text-xs md:text-sm font-medium text-gray-700 min-w-[100px] sm:min-w-[120px] md:min-w-[180px] border-r border-b border-gray-200">
               <div className="flex items-center gap-1 sm:gap-2">
                 <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -72,11 +108,28 @@ const DataGrid = ({ data }) => {
                 <span className="sm:hidden">Email</span>
               </div>
             </th>
+            <th className="px-1.5 sm:px-2 md:px-4 py-2 sm:py-3 text-left text-[10px] sm:text-xs md:text-sm font-medium text-gray-700 w-16 border-b border-gray-200">
+              Actions
+            </th>
           </tr>
         </thead>
         <tbody>
           {data.map((row, index) => (
-            <tr key={row.id} className="hover:bg-gray-50 transition-colors">
+            <tr
+              key={row.id}
+              className={`hover:bg-gray-50 transition-colors ${
+                selectedRows.has(row.id) ? 'bg-blue-50' : ''
+              }`}
+            >
+              <td className="px-1.5 sm:px-2 md:px-4 py-2 sm:py-3 border-r border-b border-gray-200">
+                <input
+                  type="checkbox"
+                  checked={selectedRows.has(row.id)}
+                  onChange={(e) => onSelectRow(row.id, e.target.checked)}
+                  className="rounded border-gray-300 w-3 h-3 sm:w-4 sm:h-4 cursor-pointer"
+                  aria-label={`Select row ${index + 1}`}
+                />
+              </td>
               <td className="px-1.5 sm:px-2 md:px-4 py-2 sm:py-3 text-[10px] sm:text-xs md:text-sm text-gray-600 font-medium border-r border-b border-gray-200">
                 {index + 1}
               </td>
@@ -153,7 +206,7 @@ const DataGrid = ({ data }) => {
                   <span className="text-gray-300">—</span>
                 )}
               </td>
-              <td className="px-1.5 sm:px-2 md:px-4 py-2 sm:py-3 border-b border-gray-200">
+              <td className="px-1.5 sm:px-2 md:px-4 py-2 sm:py-3 border-r border-b border-gray-200">
                 {row.emailWaterfall.text ? (
                   <div className="flex items-center gap-1 sm:gap-2">
                     {row.emailWaterfall.status === 'found' ? (
@@ -181,6 +234,15 @@ const DataGrid = ({ data }) => {
                 ) : (
                   <span className="text-gray-300">—</span>
                 )}
+              </td>
+              <td className="px-1.5 sm:px-2 md:px-4 py-2 sm:py-3 border-b border-gray-200">
+                <QuickActions
+                  rowId={row.id}
+                  onEdit={() => handleQuickAction('edit', row.id)}
+                  onDelete={() => handleQuickAction('delete', row.id)}
+                  onDuplicate={() => handleQuickAction('duplicate', row.id)}
+                  onExport={() => handleQuickAction('export', row.id)}
+                />
               </td>
             </tr>
           ))}
