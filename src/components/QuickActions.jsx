@@ -21,8 +21,6 @@ const QuickActions = ({ rowId, onEdit, onDelete, onDuplicate, onExport }) => {
   }, [isOpen]);
 
   const actions = [
-    { label: 'Edit', icon: '✏️', onClick: onEdit },
-    { label: 'Duplicate', icon: '📋', onClick: onDuplicate },
     { label: 'Export', icon: '📤', onClick: onExport },
     { label: 'Delete', icon: '🗑️', onClick: onDelete, danger: true },
   ];

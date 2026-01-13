@@ -35,7 +35,7 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
             )}
           </div>
           
-          {/* Bulk Actions - Show when rows are selected */}
+
           {selectedCount > 0 && (
             <div className="flex items-center gap-2 animate-fade-in">
               <span className="text-sm text-gray-600 whitespace-nowrap">{selectedCount} selected</span>
@@ -65,7 +65,7 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
 
         {/* Left Side - Main Tools (Hidden on mobile, shown on tablet+) */}
         <div className="hidden md:flex items-center gap-0 flex-wrap">
-          {/* Load Data Button */}
+          
           <button className="relative flex items-center gap-2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm whitespace-nowrap border-r border-gray-300 pr-4 transition-colors">
             <svg className="w-4 h-4 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -80,7 +80,6 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
             <span className="absolute -top-1 -right-1 w-4 h-4 bg-blue-600 text-white text-[10px] rounded-full flex items-center justify-center font-semibold">1</span>
           </button>
 
-          {/* 2000 Rows */}
           <button className="relative flex items-center gap-2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm whitespace-nowrap border-r border-gray-300 pr-4 ml-4 transition-colors">
             <svg className="w-4 h-4 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -89,7 +88,7 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
             <span className="absolute -top-1 -right-1 w-2 h-2 bg-blue-600 rounded-full"></span>
           </button>
 
-          {/* 16/20 Columns */}
+         
           <button className="relative flex items-center gap-2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm whitespace-nowrap border-r border-gray-300 pr-4 ml-4 transition-colors">
             <svg className="w-4 h-4 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -99,7 +98,6 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
             <span className="absolute -top-1 -right-1 w-2 h-2 bg-blue-600 rounded-full"></span>
           </button>
 
-          {/* Sort by */}
           <button className="relative flex items-center gap-2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm whitespace-nowrap border-r border-gray-300 pr-4 ml-4 transition-colors">
             <svg className="w-4 h-4 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
@@ -108,7 +106,7 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
             <span className="absolute -top-1 -right-1 w-2 h-2 bg-blue-600 rounded-full"></span>
           </button>
 
-          {/* Filter */}
+
           <button className="relative flex items-center gap-2 px-3 py-1.5 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg text-sm whitespace-nowrap ml-4 transition-colors">
             <svg className="w-4 h-4 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
@@ -136,7 +134,7 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
 
         {/* Right Side - Action, Enrichment, Sparkle */}
         <div className="flex items-center gap-2 sm:gap-3 ml-auto flex-shrink-0">
-          {/* Action - Hidden on mobile */}
+  
           <button className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm whitespace-nowrap transition-colors">
             <span className="text-gray-700 font-medium">Action</span>
             <svg className="w-3 h-3 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -174,7 +172,7 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
       {isMenuOpen && (
         <div className="md:hidden border-t border-gray-200 bg-white">
           <div className="px-3 py-3 space-y-2">
-            {/* Load Data */}
+
             <button className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm transition-colors">
               <div className="flex items-center gap-2">
                 <svg className="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -193,7 +191,6 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
               </div>
             </button>
 
-            {/* 2000 Rows */}
             <button className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm transition-colors">
               <div className="flex items-center gap-2">
                 <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -204,7 +201,7 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
               <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
             </button>
 
-            {/* 16/20 Columns */}
+            
             <button className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm transition-colors">
               <div className="flex items-center gap-2">
                 <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -216,7 +213,6 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
               <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
             </button>
 
-            {/* Sort by */}
             <button className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm transition-colors">
               <div className="flex items-center gap-2">
                 <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -227,7 +223,7 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
               <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
             </button>
 
-            {/* Filter */}
+      
             <button className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg text-sm transition-colors">
               <div className="flex items-center gap-2">
                 <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -240,7 +236,7 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
               </div>
             </button>
 
-            {/* Action - Mobile */}
+            
             <button className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm transition-colors">
               <span className="text-gray-700 font-medium">Action</span>
               <svg className="w-3 h-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -248,7 +244,6 @@ const Toolbar = ({ searchQuery, setSearchQuery, selectedCount, onExport, onBulkD
               </svg>
             </button>
 
-            {/* Enrichment - Mobile */}
             <button className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-gray-800 hover:bg-gray-900 rounded-lg text-sm transition-colors">
               <div className="flex items-center gap-2">
                 <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

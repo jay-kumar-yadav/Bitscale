@@ -38,7 +38,7 @@ const Footer = ({ darkMode = false }) => {
 
           {/* Right Section */}
           <div className="flex items-center gap-4 flex-shrink-0">
-            {/* Navigation Arrows - Simple chevrons */}
+          
             <button className={`${darkMode ? 'text-gray-500 hover:text-gray-300' : 'text-gray-400 hover:text-gray-600'} text-base lg:text-lg transition-colors flex-shrink-0 p-1`} aria-label="Previous" title="Previous">
               ◀
             </button>
@@ -46,24 +46,22 @@ const Footer = ({ darkMode = false }) => {
               ▶
             </button>
 
-            {/* Kill Run Button - Red */}
+            
             <button className={`flex items-center gap-1.5 px-4 py-2 ${darkMode ? 'text-red-400 hover:text-red-300' : 'text-red-600 hover:text-red-700'} text-sm font-medium transition-colors whitespace-nowrap flex-shrink-0 border rounded-xl bg-gray-200`}>
               Kill Run
             </button>
 
-            {/* Auto Run Button - with blue dot indicator */}
             <button className={`relative flex items-center gap-1.5 px-4 py-2 ${darkMode ? 'text-gray-300 hover:text-gray-200' : 'text-gray-700 hover:text-gray-800'} text-sm font-medium transition-colors whitespace-nowrap flex-shrink-0 border rounded-xl bg-gray-200`}>
               <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-blue-600 rounded-full"></span>
               Auto Run
             </button>
 
-            {/* Auto Dedupe Button - with blue dot indicator */}
+            
             <button className={`relative flex items-center gap-1.5 px-4 py-2 ${darkMode ? 'text-gray-300 hover:text-gray-200' : 'text-gray-700 hover:text-gray-800'} text-sm font-medium transition-colors whitespace-nowrap flex-shrink-0 border rounded-xl bg-gray-200`}>
               <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-blue-600 rounded-full"></span>
               Auto Dedupe
             </button>
 
-            {/* Support Button */}
             <button className={`px-4 py-2 ${darkMode ? 'text-gray-300 hover:text-gray-200' : 'text-gray-700 hover:text-gray-800'} text-sm font-medium transition-colors whitespace-nowrap flex items-center gap-1.5 flex-shrink-0 border rounded-xl bg-gray-200`}>
               Support
             </button>
@@ -74,24 +72,23 @@ const Footer = ({ darkMode = false }) => {
       {/* Mobile Version - Only 4 Buttons */}
       <div className="md:hidden overflow-x-auto scrollbar-hide">
         <div className="px-2 py-2.5 flex items-center justify-center gap-2 min-w-max">
-          {/* Kill Run Button - Red */}
+
           <button className={`flex items-center justify-center gap-1.5 px-3 py-2 ${darkMode ? 'text-red-400 hover:text-red-300' : 'text-red-600 hover:text-red-700'} text-xs font-medium transition-colors whitespace-nowrap flex-shrink-0 border rounded-xl ${darkMode ? 'border-gray-600 bg-gray-700' : 'border-gray-300 bg-gray-200'}`}>
             Kill Run
           </button>
 
-          {/* Auto Run Button - with blue dot indicator */}
+         
           <button className={`relative flex items-center justify-center gap-1.5 px-3 py-2 ${darkMode ? 'text-gray-300 hover:text-gray-200' : 'text-gray-700 hover:text-gray-800'} text-xs font-medium transition-colors whitespace-nowrap flex-shrink-0 border rounded-xl ${darkMode ? 'border-gray-600 bg-gray-700' : 'border-gray-300 bg-gray-200'}`}>
             <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-blue-600 rounded-full"></span>
             Auto Run
           </button>
 
-          {/* Auto Dedupe Button - with blue dot indicator */}
+          
           <button className={`relative flex items-center justify-center gap-1.5 px-3 py-2 ${darkMode ? 'text-gray-300 hover:text-gray-200' : 'text-gray-700 hover:text-gray-800'} text-xs font-medium transition-colors whitespace-nowrap flex-shrink-0 border rounded-xl ${darkMode ? 'border-gray-600 bg-gray-700' : 'border-gray-300 bg-gray-200'}`}>
             <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-blue-600 rounded-full"></span>
             Auto Dedupe
           </button>
 
-          {/* Support Button */}
           <button className={`flex items-center justify-center gap-1.5 px-3 py-2 ${darkMode ? 'text-gray-300 hover:text-gray-200' : 'text-gray-700 hover:text-gray-800'} text-xs font-medium transition-colors whitespace-nowrap flex-shrink-0 border rounded-xl ${darkMode ? 'border-gray-600 bg-gray-700' : 'border-gray-300 bg-gray-200'}`}>
             Support
           </button>
